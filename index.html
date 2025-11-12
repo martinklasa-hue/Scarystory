@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title>Write a Horror Story – Four-Part Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121821;
+      --ink: #e9eef6;
+      --muted: #aab6c6;
+      --accent: #7c3aed;
+      --accent-2: #2563eb;
+      --edge: #1f2937;
+      --chip: #0e2238;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: radial-gradient(1200px 600px at 20% -10%, #142032, var(--bg)) fixed;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.8vw, 2rem); }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08)), var(--card);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    .label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .chip {
+      font-size: 12px; font-weight: 600;
+      background: var(--chip); color: #bcd2ff;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid #19324f;
+    }
+    .instr {
+      background: rgba(124,58,237,.08);
+      border: 1px dashed #6b21a8;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 8px 0 10px;
+      color: #dec9ff;
+    }
+    .terms {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px;
+    }
+    .term {
+      padding: 4px 8px; border-radius: 999px;
+      border: 1px solid #334155; color: #c7d2fe;
+      background: rgba(37,99,235,.08);
+      font-size: 12px; white-space: nowrap;
+    }
+    textarea, input[type="text"] {
+      width: 100%; background: #0c121a; color: var(--ink);
+      border: 1px solid #2b3645; border-radius: 10px;
+      padding: 12px; font-size: 15px; outline: none;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    .small { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+    button {
+      background: linear-gradient(180deg, var(--accent), #5b21b6);
+      color: white; border: none; border-radius: 10px;
+      padding: 10px 14px; font-weight: 700; cursor: pointer;
+    }
+    button.secondary {
+      background: linear-gradient(180deg, var(--accent-2), #1e40af);
+    }
+    button.ghost {
+      background: transparent; border: 1px solid #334155; color: var(--ink);
+    }
+    .row { display: grid; gap: 14px; }
+    @media (min-width: 900px) {
+      .row { grid-template-columns: 1fr 1fr; }
+    }
+    .divider { height: 1px; background: #223047; margin: 18px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Horror Story – Four-Part Builder</h1>
+    <p class="sub">Write your story in four focused steps. Instructions and word banks guide each part. Everything is saved automatically in your browser.</p>
+
+    <div class="card">
+      <label class="label">Title</label>
+      <input type="text" id="title" placeholder="Enter a creepy title... e.g., 'The House on Thornhill Road'">
+      <p class="small">Tip: Keep it short and ominous.</p>
+    </div>
+
+    <div class="grid">
+      <!-- PART 1 -->
+      <div class="card">
+        <div class="label">Part 1 — Hook & Setting <span class="chip">Start here</span></div>
+        <div class="instr">
+          <strong>Write:</strong> a short opening that hooks the reader and establishes time, place, and mood. Hint at something “off”. Keep sentences varied (mix short punchy lines with longer ones).<br>
+          <strong>Use at least 2 senses</strong> (sight, sound, smell, touch, taste).
+        </div>
+        <div class="terms">
+          <span class="term">It was past midnight…</span>
+          <span class="term">fog-cloaked / rain-slick</span>
+          <span class="term">flickering streetlight</span>
+          <span class="term">a chill crawled up my spine</span>
+          <span class="term">the house at the end of the lane</span>
+          <span class="term">damp, metallic smell</span>
+          <span class="term">wind whispering through</span>
+        </div>
+        <textarea id="p1" placeholder="Set the scene and hook the reader..."></textarea>
+        <p class="small"><em>Sentence starters:</em> “I should’ve turned back when…”, “On the night of the blackout…”, “The key was colder than it should’ve been.”</p>
+      </div>
+
+      <!-- PART 2 -->
+      <div class="card">
+        <div class="label">Part 2 — Rising Tension & Foreshadowing <span class="chip">Build suspense</span></div>
+        <div class="instr">
+          <strong>Write:</strong> a series of suspicious details and small obstacles. Drop subtle clues (foreshadowing) that something worse is coming. Slow the pacing with precise description and sound words (onomatopoeia).
+        </div>
+        <div class="terms">
+          <span class="term">footsteps? no—echoes</span>
+          <span class="term">a door half-open</span>
+          <span class="term">shadow that didn’t belong</span>
+          <span class="term">the portrait’s eyes “followed”</span>
+          <span class="term">dripping…dripping…</span>
+          <span class="term">the phone had no signal</span>
+          <span class="term">keys rattled on their own</span>
+        </div>
+        <textarea id="p2" placeholder="Raise the stakes and hint at danger..."></textarea>
+        <p class="small"><em>Useful verbs:</em> to creep, to linger, to quiver, to throb, to scrape, to skitter.</p>
+      </div>
+
+      <!-- PART 3 -->
+      <div class="card">
+        <div class="label">Part 3 — The Encounter (Climax) <span class="chip">Face the fear</span></div>
+        <div class="instr">
+          <strong>Write:</strong> the moment of confrontation. Show what the character fears and how they react. Use strong action verbs and visceral detail. Keep paragraphs short to speed up the pace.
+        </div>
+        <div class="terms">
+          <span class="term">heartbeat hammering</span>
+          <span class="term">ice in my veins</span>
+          <span class="term">a figure at the doorway</span>
+          <span class="term">nails against wood</span>
+          <span class="term">whisper right behind me</span>
+          <span class="term">the light died</span>
+          <span class="term">something breathed back</span>
+        </div>
+        <textarea id="p3" placeholder="Write the confrontation..."></textarea>
+        <p class="small"><em>Show, don’t tell:</em> Instead of “I was scared,” try “My hands shook so hard the key scratched the lock.”</p>
+      </div>
+
+      <!-- PART 4 -->
+      <div class="card">
+        <div class="label">Part 4 — Resolution or Twist <span class="chip">Leave an aftertaste</span></div>
+        <div class="instr">
+          <strong>Write:</strong> a brief ending that resolves the conflict—or flips everything with a twist. Leave one detail unresolved to keep the eerie mood alive.
+        </div>
+        <div class="terms">
+          <span class="term">it had been waiting</span>
+          <span class="term">the voice was mine</span>
+          <span class="term">the door was unlocked from inside</span>
+          <span class="term">police found no footprints</span>
+          <span class="term">the photo changed</span>
+          <span class="term">the scratching continued</span>
+          <span class="term">“See you tonight.”</span>
+        </div>
+        <textarea id="p4" placeholder="Resolve or twist the story..."></textarea>
+        <p class="small"><em>Twist idea:</em> The narrator was the intruder all along; the “ghost” was trying to warn them.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FULL STORY -->
+    <div class="card">
+      <div class="label">Full Story <span class="chip">Combine & submit</span></div>
+      <div class="bar">
+        <button id="assemble">Assemble Story</button>
+        <button id="copy" class="secondary">Copy to Clipboard</button>
+        <button id="clear" class="ghost">Clear All (local)</button>
+      </div>
+      <textarea id="full" placeholder="Click “Assemble Story” to combine Title + Parts 1–4. You can still edit here."></textarea>
+      <p class="small">All text is saved to your browser (localStorage) only.</p>
+    </div>
+  </div>
+
+  <script>
+    // LocalStorage keys
+    const K = {
+      title: "horror_title",
+      p1: "horror_p1",
+      p2: "horror_p2",
+      p3: "horror_p3",
+      p4: "horror_p4",
+      full: "horror_full"
+    };
+
+    // Elements
+    const $ = (id) => document.getElementById(id);
+    const titleEl = $("title");
+    const p1 = $("p1");
+    const p2 = $("p2");
+    const p3 = $("p3");
+    const p4 = $("p4");
+    const full = $("full");
+    const assembleBtn = $("assemble");
+    const copyBtn = $("copy");
+    const clearBtn = $("clear");
+
+    // Load saved values
+    function load() {
+      titleEl.value = localStorage.getItem(K.title) || "";
+      p1.value = localStorage.getItem(K.p1) || "";
+      p2.value = localStorage.getItem(K.p2) || "";
+      p3.value = localStorage.getItem(K.p3) || "";
+      p4.value = localStorage.getItem(K.p4) || "";
+      full.value = localStorage.getItem(K.full) || "";
+    }
+
+    // Save on input
+    [ [titleEl, K.title], [p1, K.p1], [p2, K.p2], [p3, K.p3], [p4, K.p4], [full, K.full] ]
+      .forEach(([el, key]) => {
+        el.addEventListener("input", () => localStorage.setItem(key, el.value));
+      });
+
+    // Assemble story
+    assembleBtn.addEventListener("click", () => {
+      const title = titleEl.value.trim();
+      const blocks = [
+        title ? `**${title}**\n` : "",
+        p1.value.trim(),
+        "",
+        p2.value.trim(),
+        "",
+        p3.value.trim(),
+        "",
+        p4.value.trim()
+      ].join("\n");
+      full.value = blocks.trim();
+      localStorage.setItem(K.full, full.value);
+    });
+
+    // Copy to clipboard
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(full.value);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy to Clipboard"), 1200);
+      } catch {
+        // fallback
+        full.select();
+        document.execCommand("copy");
+      }
+    });
+
+    // Clear all
+    clearBtn.addEventListener("click", () => {
+      if (!confirm("Clear all locally saved text? This cannot be undone.")) return;
+      Object.values(K).forEach((key) => localStorage.removeItem(key));
+      titleEl.value = p1.value = p2.value = p3.value = p4.value = full.value = "";
+    });
+
+    // Init
+    window.addEventListener("DOMContentLoaded", load);
+  </script>
+</body>
+</html>
